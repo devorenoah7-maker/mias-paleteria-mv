@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<!--
+  Archetype: The Garden
+  Crossbleeds:
+    - Showcase flavor-product grid (from Showcase) — scoops/paletas as visual cards
+    - Immersive bold-gradient hero (from Immersive) — hot pink + purple drip
+    - Monolith owner-voice manifesto quote (from Monolith) — Anselmo's "no paleteria in the area" quote
+  Wild Inspiration: Hand-drawn SVG paleta (popsicle) illustrations scattered decoratively
+                    + dripping-paint CSS mask effect matching the real shop interior
+  Variable Scorecard: photo=1 content=1 services=1 story=2 energy=3 formal=0
+                      demo=0 price=0 trust=0 ambiance=3 portfolio=1 browse=1
+
+  Palette: Brand-forced hot pink + purple (real shop interior is hot pink and purple
+           paint drips per Palo Alto Online / MV Voice / Almanac coverage).
+           Pink primary + purple secondary + cream + deep plum ink.
+  Fonts: Unbounded (headline — geometric playful display, FIRST use) +
+         Plus Jakarta Sans (body — FIRST use).
+         Avoids DM Sans (blocked), Inter (elevated), Cormorant Garamond (elevated),
+         Fraunces (just used for La Plaza), Work Sans (just used for La Plaza).
+
+  Portfolio variance notes:
+    - Archetype: Garden — not in last 3 builds ✓
+    - Palette: hot pink / purple family — FIRST use (brand-forced)
+    - Headline: Unbounded — FIRST use ✓
+    - Body: Plus Jakarta Sans — FIRST use ✓
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mia's Paletería y Nevería — Mountain View's paleta map</title>
+  <meta name="description" content="Mexican popsicles, ice cream, mangonadas, aguas frescas, and snacks on Rengstorff. Mamey, fresa leche, beso de ángel — $4.49 a scoop. Open daily 11 AM – 9 PM." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Mia's Paletería y Nevería — Mountain View" />
+  <meta property="og:description" content="Mexican popsicles + ice cream + mangonadas at 120 N Rengstorff. Named for Anselmo's daughter, Mia." />
+  <meta property="og:type" content="website" />
+
+  <!-- Favicon: hot pink paleta -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23ec2c85'/><rect x='36' y='18' width='28' height='50' rx='14' fill='%23fff4e8'/><rect x='46' y='66' width='8' height='22' rx='2' fill='%238b5a3c'/></svg>" />
+
+  <!-- TailwindCSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            mia: {
+              50:  '#fff0f6',
+              100: '#ffd9e7',
+              200: '#ffb3d0',
+              300: '#ff7fae',
+              400: '#ff4a8e',
+              500: '#ec2c85',
+              600: '#d01570', // primary — hot pink
+              700: '#a80e5b',
+              800: '#820b47',
+              900: '#5c0732'
+            },
+            grape: {
+              50:  '#faf5ff',
+              100: '#f2e6ff',
+              200: '#e4ccff',
+              300: '#cea2ff',
+              400: '#b273fa',
+              500: '#9c47ef',
+              600: '#8425d4', // secondary — purple drip
+              700: '#6a1db0',
+              800: '#4f1587',
+              900: '#370f60'
+            },
+            cream: {
+              50:  '#fffaf2',
+              100: '#fff4e3', // primary bg
+              200: '#ffe7c2',
+              300: '#ffd598'
+            },
+            plum: {
+              700: '#3c1d3c',
+              800: '#2d132f',
+              900: '#1f0a22', // primary text
+              950: '#130514'
+            },
+            lime: {
+              400: '#c9e265' // accent — tajín / limón / agua fresca color pop
+            },
+            mango: {
+              400: '#ff9a3c' // accent — mangonada orange
+            }
+          },
+          fontFamily: {
+            display: ['Unbounded', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            impact: ['"Archivo Black"', 'Impact', 'sans-serif']
+          },
+          animation: {
+            'gentle-float': 'gentle-float 7s ease-in-out infinite',
+            'gentle-float-delayed': 'gentle-float 8s ease-in-out 1.5s infinite',
+            'slow-spin': 'slow-spin 30s linear infinite',
+            'wiggle': 'wiggle 3s ease-in-out infinite'
+          },
+          keyframes: {
+            'gentle-float': {
+              '0%, 100%': { transform: 'translateY(0) rotate(-2deg)' },
+              '50%': { transform: 'translateY(-18px) rotate(2deg)' }
+            },
+            'slow-spin': {
+              '0%': { transform: 'rotate(0deg)' },
+              '100%': { transform: 'rotate(360deg)' }
+            },
+            'wiggle': {
+              '0%, 100%': { transform: 'rotate(-1deg)' },
+              '50%': { transform: 'rotate(1deg)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Archivo+Black&display=swap" rel="stylesheet" />
+
+  <!-- Alpine.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="font-sans bg-cream-50 text-plum-900 antialiased">
+
+  <!-- ============================================= -->
+  <!-- NAV                                            -->
+  <!-- ============================================= -->
+  <nav x-data="{ open: false }" class="fixed top-0 left-0 right-0 z-50">
+    <div class="bg-cream-50/90 backdrop-blur border-b border-mia-100/70">
+      <div class="max-w-7xl mx-auto px-4 md:px-8 py-3 flex items-center justify-between">
+        <a href="#top" class="flex items-center gap-2.5 font-display font-bold text-lg text-plum-900">
+          <span class="relative w-10 h-10 rounded-2xl bg-mia-600 flex items-center justify-center rotate-3 shadow-md">
+            <!-- mini paleta icon -->
+            <svg viewBox="0 0 24 24" class="w-5 h-8">
+              <rect x="6" y="3" width="12" height="14" rx="6" fill="#fff4e3"/>
+              <rect x="10" y="17" width="4" height="5" rx="1" fill="#8b5a3c"/>
+            </svg>
+          </span>
+          <span class="hidden sm:inline">Mia's</span>
+        </a>
+        <div class="hidden md:flex items-center gap-7 text-sm font-medium text-plum-800">
+          <a href="#flavors" class="hover:text-mia-600 transition">Flavors</a>
+          <a href="#menu" class="hover:text-mia-600 transition">Menu</a>
+          <a href="#story" class="hover:text-mia-600 transition">Our Story</a>
+          <a href="#press" class="hover:text-mia-600 transition">Press</a>
+          <a href="#visit" class="hover:text-mia-600 transition">Visit</a>
+        </div>
+        <a href="https://miaspaleteriayneveria.toast.site/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-plum-900 hover:bg-plum-800 text-cream-50 font-semibold text-sm px-4 md:px-5 py-2.5 rounded-full transition shadow-sm">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Order online</span>
+          <span class="sm:hidden">Order</span>
+        </a>
+        <button @click="open = !open" class="md:hidden ml-2 w-9 h-9 flex items-center justify-center rounded-full text-plum-900" aria-label="Menu">
+          <i data-lucide="menu" class="w-5 h-5" x-show="!open"></i>
+          <i data-lucide="x" class="w-5 h-5" x-show="open" x-cloak></i>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile menu -->
+    <div x-show="open" x-cloak x-transition class="md:hidden bg-cream-50 border-b border-mia-100 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 py-3 space-y-1">
+        <a href="#flavors" @click="open=false" class="block px-3 py-2.5 rounded-lg hover:bg-mia-50 text-plum-800 font-medium">Flavors</a>
+        <a href="#menu" @click="open=false" class="block px-3 py-2.5 rounded-lg hover:bg-mia-50 text-plum-800 font-medium">Menu</a>
+        <a href="#story" @click="open=false" class="block px-3 py-2.5 rounded-lg hover:bg-mia-50 text-plum-800 font-medium">Our Story</a>
+        <a href="#press" @click="open=false" class="block px-3 py-2.5 rounded-lg hover:bg-mia-50 text-plum-800 font-medium">Press</a>
+        <a href="#visit" @click="open=false" class="block px-3 py-2.5 rounded-lg hover:bg-mia-50 text-plum-800 font-medium">Visit</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================= -->
+  <!-- HERO — Immersive gradient + drip + paleta SVGs -->
+  <!-- ============================================= -->
+  <section id="top" class="relative pt-24 md:pt-28 pb-16 md:pb-24 overflow-hidden">
+    <!-- Gradient background (hot pink → purple drip) -->
+    <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-br from-mia-500 via-mia-600 to-grape-700"></div>
+    <!-- Drip SVG at bottom -->
+    <svg aria-hidden="true" class="absolute -bottom-1 left-0 right-0 w-full h-16 md:h-24" viewBox="0 0 1440 100" preserveAspectRatio="none">
+      <path d="M 0 0 L 1440 0 L 1440 45 Q 1390 90 1340 50 Q 1290 15 1240 55 Q 1190 100 1140 50 Q 1090 0 1040 60 Q 990 100 940 55 Q 890 15 840 65 Q 790 100 740 45 Q 690 0 640 55 Q 590 100 540 45 Q 490 0 440 65 Q 390 100 340 50 Q 290 15 240 60 Q 190 100 140 50 Q 90 0 40 55 L 0 45 Z" fill="#fff4e3"/>
+    </svg>
+
+    <!-- Floating paleta illustrations -->
+    <div aria-hidden="true" class="absolute top-[24%] left-[6%] w-20 md:w-28 animate-gentle-float opacity-90">
+      <svg viewBox="0 0 64 100" class="w-full h-auto">
+        <rect x="8" y="8" width="48" height="64" rx="24" fill="#c9e265"/>
+        <rect x="14" y="14" width="36" height="10" rx="5" fill="#ffffff" opacity="0.25"/>
+        <rect x="28" y="72" width="8" height="22" rx="2" fill="#8b5a3c"/>
+      </svg>
+    </div>
+    <div aria-hidden="true" class="absolute top-[12%] right-[8%] w-16 md:w-24 animate-gentle-float-delayed opacity-90">
+      <svg viewBox="0 0 64 100" class="w-full h-auto">
+        <rect x="8" y="8" width="48" height="64" rx="24" fill="#ff9a3c"/>
+        <circle cx="22" cy="30" r="4" fill="#d01570"/>
+        <circle cx="42" cy="40" r="3" fill="#d01570"/>
+        <circle cx="28" cy="50" r="3" fill="#d01570"/>
+        <rect x="28" y="72" width="8" height="22" rx="2" fill="#8b5a3c"/>
+      </svg>
+    </div>
+    <div aria-hidden="true" class="absolute bottom-[20%] right-[20%] w-14 md:w-20 animate-gentle-float opacity-90">
+      <svg viewBox="0 0 64 100" class="w-full h-auto">
+        <rect x="8" y="8" width="48" height="64" rx="24" fill="#fff4e3"/>
+        <path d="M 8 30 Q 32 38 56 30 L 56 40 Q 32 48 8 40 Z" fill="#ec2c85"/>
+        <rect x="28" y="72" width="8" height="22" rx="2" fill="#8b5a3c"/>
+      </svg>
+    </div>
+
+    <!-- Hero content -->
+    <div class="relative z-10 max-w-6xl mx-auto px-4 md:px-8 text-center">
+      <div class="inline-flex items-center gap-2 text-xs md:text-sm font-semibold uppercase tracking-[0.25em] text-cream-50 bg-plum-900/30 backdrop-blur-sm border border-cream-50/30 rounded-full px-5 py-2 mb-8 animate-wiggle">
+        <i data-lucide="ice-cream-2" class="w-4 h-4"></i>
+        Rengstorff's new paleteria
+      </div>
+      <h1 class="font-display font-black text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-[0.9] text-cream-50 mb-6 tracking-tight">
+        Every flavor<br />
+        your <span class="text-lime-400">abuela</span><br />
+        <span class="italic font-medium">knew, frozen.</span>
+      </h1>
+      <p class="text-lg md:text-xl text-cream-100 max-w-2xl mx-auto leading-relaxed mb-10">
+        Mexican popsicles, ice cream, mangonadas, aguas frescas, and the snacks — built from scratch in a back kitchen you can see from the counter.
+      </p>
+      <div class="flex flex-wrap gap-3 justify-center">
+        <a href="https://miaspaleteriayneveria.toast.site/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-cream-50 hover:bg-cream-100 text-plum-900 font-semibold px-7 py-4 rounded-full transition shadow-xl hover:scale-105">
+          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+          Order online
+        </a>
+        <a href="#flavors" class="inline-flex items-center gap-2 bg-plum-900/40 backdrop-blur hover:bg-plum-900/60 text-cream-50 font-semibold px-7 py-4 rounded-full border border-cream-50/40 transition">
+          <i data-lucide="arrow-down" class="w-5 h-5"></i>
+          See the flavors
+        </a>
+      </div>
+
+      <!-- Micro trust strip -->
+      <div class="mt-14 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-cream-100 text-sm">
+        <span class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4"></i> 120 N Rengstorff Ave</span>
+        <span class="opacity-50">·</span>
+        <span class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4"></i> Open daily 11 AM – 9 PM</span>
+        <span class="opacity-50">·</span>
+        <span class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4"></i> (650) 386-5121</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- SIGNATURE FLAVORS — 3 big cards                -->
+  <!-- ============================================= -->
+  <section id="flavors" class="relative bg-cream-100 py-20 md:py-28 overflow-hidden">
+    <!-- Decorative blobs -->
+    <div aria-hidden="true" class="absolute top-16 -left-20 w-72 h-72 bg-mia-200 rounded-full opacity-40 blur-3xl"></div>
+    <div aria-hidden="true" class="absolute bottom-10 -right-20 w-80 h-80 bg-grape-200 rounded-full opacity-40 blur-3xl"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 md:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-mia-600 mb-4">
+          <span class="w-10 h-px bg-mia-600"></span>
+          Tres sabores que no vas a encontrar en otro lado
+          <span class="w-10 h-px bg-mia-600"></span>
+        </div>
+        <h2 class="font-display font-bold text-4xl md:text-5xl lg:text-6xl text-plum-900 leading-tight mb-5">
+          Three flavors you <span class="italic font-medium text-grape-600">won't</span> find at the corner Safeway.
+        </h2>
+        <p class="text-plum-800 text-lg leading-relaxed">
+          "Ice cream that reflects a Mexican palette — unique flavors you would not find at most of your local grocery stores or favorite ice cream shops." — <em>Palo Alto Online</em>
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 md:gap-8">
+        <!-- Flavor 1: Mamey -->
+        <article class="group relative bg-gradient-to-br from-mango-400 to-mia-500 rounded-[32px] p-8 md:p-10 text-cream-50 shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 overflow-hidden" data-aos="fade-up" data-aos-delay="0">
+          <svg aria-hidden="true" class="absolute -top-6 -right-4 w-28 h-40 opacity-90 rotate-12 group-hover:rotate-6 transition" viewBox="0 0 64 100">
+            <rect x="8" y="8" width="48" height="64" rx="24" fill="#ffb86b"/>
+            <rect x="28" y="72" width="8" height="22" rx="2" fill="#8b5a3c"/>
+          </svg>
+          <div class="relative z-10">
+            <div class="font-impact text-xs uppercase tracking-widest mb-4 opacity-90">Flavor 1</div>
+            <h3 class="font-display text-3xl md:text-4xl font-bold leading-tight mb-4">Mamey.</h3>
+            <p class="text-cream-100 leading-relaxed mb-6">
+              Tropical fruit ice cream with an orange hue. Nutty, with soft notes of sweet potato, pumpkin, and almond.
+            </p>
+            <div class="flex items-baseline gap-2 pt-4 border-t border-cream-50/30">
+              <span class="font-display font-black text-4xl">$4.49</span>
+              <span class="text-cream-100 text-sm">/ scoop</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Flavor 2: Fresa Leche -->
+        <article class="group relative bg-gradient-to-br from-mia-400 to-mia-700 rounded-[32px] p-8 md:p-10 text-cream-50 shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+          <svg aria-hidden="true" class="absolute -top-4 -right-6 w-28 h-40 opacity-90 -rotate-6 group-hover:rotate-0 transition" viewBox="0 0 64 100">
+            <rect x="8" y="8" width="48" height="64" rx="24" fill="#ffd9e7"/>
+            <circle cx="22" cy="28" r="4" fill="#ec2c85"/>
+            <circle cx="40" cy="35" r="3" fill="#ec2c85"/>
+            <circle cx="28" cy="45" r="3" fill="#ec2c85"/>
+            <circle cx="42" cy="55" r="4" fill="#ec2c85"/>
+            <rect x="28" y="72" width="8" height="22" rx="2" fill="#8b5a3c"/>
+          </svg>
+          <div class="relative z-10">
+            <div class="font-impact text-xs uppercase tracking-widest mb-4 opacity-90">Flavor 2</div>
+            <h3 class="font-display text-3xl md:text-4xl font-bold leading-tight mb-4">Fresa Leche.</h3>
+            <p class="text-cream-100 leading-relaxed mb-6">
+              Mexican strawberry with condensed milk. Refreshing and creamy at the same time — also available as a paleta.
+            </p>
+            <div class="flex items-baseline gap-2 pt-4 border-t border-cream-50/30">
+              <span class="font-display font-black text-4xl">$4.49</span>
+              <span class="text-cream-100 text-sm">/ scoop</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Flavor 3: Beso de Ángel -->
+        <article class="group relative bg-gradient-to-br from-grape-500 to-plum-800 rounded-[32px] p-8 md:p-10 text-cream-50 shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+          <svg aria-hidden="true" class="absolute -top-4 -right-6 w-28 h-40 opacity-90 rotate-6 group-hover:-rotate-3 transition" viewBox="0 0 64 100">
+            <rect x="8" y="8" width="48" height="64" rx="24" fill="#f2e6ff"/>
+            <circle cx="20" cy="30" r="3" fill="#d01570"/>
+            <rect x="32" y="22" width="5" height="5" rx="1" fill="#c9e265"/>
+            <circle cx="40" cy="40" r="2.5" fill="#ff9a3c"/>
+            <rect x="18" y="45" width="6" height="3" rx="1" fill="#ffffff"/>
+            <circle cx="38" cy="55" r="3" fill="#8425d4"/>
+            <rect x="28" y="72" width="8" height="22" rx="2" fill="#8b5a3c"/>
+          </svg>
+          <div class="relative z-10">
+            <div class="font-impact text-xs uppercase tracking-widest mb-4 opacity-90">Flavor 3</div>
+            <h3 class="font-display text-3xl md:text-4xl font-bold leading-tight mb-4">Beso de Ángel.</h3>
+            <p class="text-cream-100 leading-relaxed mb-6">
+              Cherry ice cream packed with chopped almonds, walnuts, pecans, raisins, and marshmallows. A roller coaster of crunchy, spongy, chewy.
+            </p>
+            <div class="flex items-baseline gap-2 pt-4 border-t border-cream-50/30">
+              <span class="font-display font-black text-4xl">$4.49</span>
+              <span class="text-cream-100 text-sm">/ scoop</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="text-center mt-10">
+        <a href="#menu" class="inline-flex items-center gap-2 text-mia-700 font-semibold hover:text-mia-800 transition">
+          See the full menu
+          <i data-lucide="arrow-down" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- FULL MENU                                      -->
+  <!-- ============================================= -->
+  <section id="menu" class="bg-cream-50 py-20 md:py-28">
+    <div class="max-w-6xl mx-auto px-4 md:px-8">
+      <div class="text-center mb-14">
+        <div class="text-xs font-bold uppercase tracking-[0.25em] text-grape-600 mb-4">La carta completa</div>
+        <h2 class="font-display font-bold text-4xl md:text-5xl lg:text-6xl text-plum-900 leading-tight mb-4">
+          Everything on the menu.
+        </h2>
+        <p class="text-plum-800 text-lg">Scoops, paletas, mangonadas, aguas frescas, and the savory snacks you came for.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 md:gap-8">
+        <!-- Scoops & paletas -->
+        <div class="bg-white rounded-[28px] p-8 border-2 border-mia-100 shadow-sm hover:border-mia-300 transition" data-aos="fade-up">
+          <div class="flex items-start justify-between mb-6">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-widest text-mia-600 mb-1">Ice cream &amp; paletas</div>
+              <h3 class="font-display text-2xl font-bold">Nieve &amp; Paletas</h3>
+            </div>
+            <div class="w-14 h-14 rounded-2xl bg-mia-500 text-cream-50 flex items-center justify-center">
+              <i data-lucide="ice-cream-2" class="w-7 h-7"></i>
+            </div>
+          </div>
+          <ul class="space-y-3 text-plum-800">
+            <li class="flex justify-between items-baseline border-b border-mia-50 pb-3">
+              <div>
+                <div class="font-semibold">Mamey</div>
+                <div class="text-sm text-plum-700">Tropical, nutty, pumpkin &amp; almond notes</div>
+              </div>
+              <div class="font-display font-bold text-mia-700 ml-4">$4.49</div>
+            </li>
+            <li class="flex justify-between items-baseline border-b border-mia-50 pb-3">
+              <div>
+                <div class="font-semibold">Fresa Leche</div>
+                <div class="text-sm text-plum-700">Strawberries + condensed milk. Paleta version too.</div>
+              </div>
+              <div class="font-display font-bold text-mia-700 ml-4">$4.49</div>
+            </li>
+            <li class="flex justify-between items-baseline border-b border-mia-50 pb-3">
+              <div>
+                <div class="font-semibold">Beso de Ángel</div>
+                <div class="text-sm text-plum-700">Cherry + nuts + raisins + marshmallows</div>
+              </div>
+              <div class="font-display font-bold text-mia-700 ml-4">$4.49</div>
+            </li>
+            <li class="flex justify-between items-baseline">
+              <div>
+                <div class="font-semibold">Rotating seasonal flavors</div>
+                <div class="text-sm text-plum-700">Ask what's in the case today</div>
+              </div>
+              <div class="font-display font-bold text-mia-700 ml-4">$4.49</div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Mangonadas & snacks -->
+        <div class="bg-white rounded-[28px] p-8 border-2 border-grape-100 shadow-sm hover:border-grape-300 transition" data-aos="fade-up" data-aos-delay="100">
+          <div class="flex items-start justify-between mb-6">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-widest text-grape-600 mb-1">Savory + sweet snacks</div>
+              <h3 class="font-display text-2xl font-bold">Mangonadas &amp; Snacks</h3>
+            </div>
+            <div class="w-14 h-14 rounded-2xl bg-grape-600 text-cream-50 flex items-center justify-center">
+              <i data-lucide="flame" class="w-7 h-7"></i>
+            </div>
+          </div>
+          <ul class="space-y-3 text-plum-800">
+            <li class="flex justify-between items-baseline border-b border-grape-50 pb-3">
+              <div>
+                <div class="font-semibold">Mangonada</div>
+                <div class="text-sm text-plum-700">Frozen mango smoothie, chamoy drizzle, tajín rim</div>
+              </div>
+              <div class="font-display font-bold text-grape-700 ml-4">$10–$15</div>
+            </li>
+            <li class="flex justify-between items-baseline border-b border-grape-50 pb-3">
+              <div>
+                <div class="font-semibold">Sabrí Elote</div>
+                <div class="text-sm text-plum-700">Charred corn, mayo, cheese, tajín</div>
+              </div>
+              <div class="font-display font-bold text-grape-700 ml-4">$10–$15</div>
+            </li>
+            <li class="flex justify-between items-baseline border-b border-grape-50 pb-3">
+              <div>
+                <div class="font-semibold">Chicharrones</div>
+                <div class="text-sm text-plum-700">Fried pork rinds, crunchy &amp; warm</div>
+              </div>
+              <div class="font-display font-bold text-grape-700 ml-4">$10–$15</div>
+            </li>
+            <li class="flex justify-between items-baseline">
+              <div>
+                <div class="font-semibold">Aguas Frescas</div>
+                <div class="text-sm text-plum-700">Horchata, jamaica, tamarindo — ask for today's</div>
+              </div>
+              <div class="font-display font-bold text-grape-700 ml-4">Ask</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Big order CTA -->
+      <div class="relative mt-12 md:mt-16 overflow-hidden bg-gradient-to-r from-mia-600 via-mia-500 to-grape-600 rounded-[36px] p-10 md:p-14 text-center shadow-2xl" data-aos="fade-up">
+        <div aria-hidden="true" class="absolute -top-10 -left-10 w-48 h-48 bg-cream-50/15 rounded-full"></div>
+        <div aria-hidden="true" class="absolute -bottom-16 -right-10 w-56 h-56 bg-plum-900/15 rounded-full"></div>
+        <div class="relative z-10">
+          <div class="font-impact text-xs uppercase tracking-[0.3em] text-cream-100 mb-3">Delivery &amp; pickup via Toast</div>
+          <h3 class="font-display font-bold text-3xl md:text-5xl text-cream-50 leading-tight mb-6">
+            Order ahead, skip the line.
+          </h3>
+          <a href="https://miaspaleteriayneveria.toast.site/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-cream-50 hover:bg-cream-100 text-plum-900 font-bold px-8 py-4 rounded-full transition shadow-lg hover:scale-105">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            Order on Toast
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- OWNER STORY — Monolith manifesto quote         -->
+  <!-- ============================================= -->
+  <section id="story" class="relative bg-plum-900 text-cream-50 py-20 md:py-28 overflow-hidden">
+    <!-- Decorative spinning paleta -->
+    <div aria-hidden="true" class="absolute top-10 right-8 md:right-20 w-32 md:w-48 animate-slow-spin opacity-30">
+      <svg viewBox="0 0 100 100" class="w-full h-auto">
+        <circle cx="50" cy="50" r="40" fill="none" stroke="#ec2c85" stroke-width="2" stroke-dasharray="4,4"/>
+        <circle cx="50" cy="50" r="30" fill="none" stroke="#c9e265" stroke-width="2" stroke-dasharray="6,2"/>
+        <circle cx="50" cy="50" r="20" fill="none" stroke="#b273fa" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-4 md:px-8">
+      <div class="text-center mb-10">
+        <div class="text-xs font-bold uppercase tracking-[0.25em] text-mia-300 mb-4">
+          Nuestra historia
+        </div>
+      </div>
+      <blockquote class="text-center">
+        <i data-lucide="quote" class="w-10 h-10 text-mia-400 mx-auto mb-6"></i>
+        <p class="font-display font-semibold text-3xl md:text-5xl lg:text-6xl leading-tight mb-8">
+          "I've lived here a long time in Mountain View and <span class="italic text-mia-300">they don't have any place</span> — any <em>paleteria</em> — in the area. So I made one."
+        </p>
+        <div class="flex items-center justify-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-mia-500 text-cream-50 flex items-center justify-center font-display font-bold text-lg">A</div>
+          <div class="text-left">
+            <div class="font-semibold">Anselmo Pérez</div>
+            <div class="text-sm text-cream-200">Owner · Named the shop for his daughter, Mia</div>
+          </div>
+        </div>
+      </blockquote>
+
+      <div class="grid md:grid-cols-3 gap-6 mt-16">
+        <div class="bg-plum-800/50 backdrop-blur rounded-2xl p-6 border border-grape-800" data-aos="fade-up">
+          <div class="font-impact text-xs uppercase tracking-widest text-mia-300 mb-2">Opened</div>
+          <div class="font-display font-bold text-2xl">November 2025</div>
+          <p class="text-cream-200 text-sm mt-2">Quiet grand opening on Rengstorff.</p>
+        </div>
+        <div class="bg-plum-800/50 backdrop-blur rounded-2xl p-6 border border-grape-800" data-aos="fade-up" data-aos-delay="100">
+          <div class="font-impact text-xs uppercase tracking-widest text-mia-300 mb-2">Named for</div>
+          <div class="font-display font-bold text-2xl">His daughter Mia</div>
+          <p class="text-cream-200 text-sm mt-2">"My favorite customer."</p>
+        </div>
+        <div class="bg-plum-800/50 backdrop-blur rounded-2xl p-6 border border-grape-800" data-aos="fade-up" data-aos-delay="200">
+          <div class="font-impact text-xs uppercase tracking-widest text-mia-300 mb-2">The kitchen</div>
+          <div class="font-display font-bold text-2xl">Visible from the counter</div>
+          <p class="text-cream-200 text-sm mt-2">Everything made fresh in the back.</p>
+        </div>
+      </div>
+
+      <blockquote class="mt-12 max-w-2xl mx-auto text-center">
+        <p class="font-display text-xl md:text-2xl italic text-cream-100 leading-relaxed">
+          "To keep people coming — that's my goal. When people try my ice cream or my sorbet, they like it."
+        </p>
+        <footer class="mt-4 text-sm text-mia-300">— Anselmo</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- PRESS — "As seen in..."                        -->
+  <!-- ============================================= -->
+  <section id="press" class="bg-cream-100 py-20 md:py-28">
+    <div class="max-w-6xl mx-auto px-4 md:px-8">
+      <div class="text-center mb-12">
+        <div class="text-xs font-bold uppercase tracking-[0.25em] text-mia-600 mb-4">The neighborhood noticed</div>
+        <h2 class="font-display font-bold text-4xl md:text-5xl text-plum-900 leading-tight">
+          "Puts Mountain View on the <em class="italic text-mia-600">paleta map.</em>"
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <a href="https://hoodline.com/2026/03/rengstorff-s-new-sweet-spot-mia-s-paleteria-puts-mountain-view-on-the-paleta-map/" target="_blank" rel="noopener" class="group bg-white rounded-2xl p-6 border border-mia-100 hover:border-mia-400 hover:shadow-lg transition" data-aos="fade-up">
+          <div class="text-xs font-bold uppercase tracking-widest text-mia-600 mb-3">Hoodline</div>
+          <p class="font-display font-semibold text-lg text-plum-900 leading-snug mb-4 group-hover:text-mia-700 transition">
+            "Rengstorff's new sweet spot: Mia's Paletería puts Mountain View on the paleta map."
+          </p>
+          <div class="flex items-center gap-2 text-sm text-mia-600 font-medium">
+            Read article <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </div>
+        </a>
+
+        <a href="https://www.paloaltoonline.com/mountain-view/2026/03/03/mias-paleteria-y-neveria-mountain-view/" target="_blank" rel="noopener" class="group bg-white rounded-2xl p-6 border border-grape-100 hover:border-grape-400 hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="100">
+          <div class="text-xs font-bold uppercase tracking-widest text-grape-600 mb-3">Palo Alto Online</div>
+          <p class="font-display font-semibold text-lg text-plum-900 leading-snug mb-4 group-hover:text-grape-700 transition">
+            "Brings hard-to-find Mexican treats to Mountain View."
+          </p>
+          <div class="flex items-center gap-2 text-sm text-grape-600 font-medium">
+            Read article <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </div>
+        </a>
+
+        <a href="https://www.mv-voice.com/mountain-view/2026/03/03/mias-paleteria-y-neveria-mountain-view/" target="_blank" rel="noopener" class="group bg-white rounded-2xl p-6 border border-mia-100 hover:border-mia-400 hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="200">
+          <div class="text-xs font-bold uppercase tracking-widest text-mia-600 mb-3">Mountain View Voice</div>
+          <p class="font-display font-semibold text-lg text-plum-900 leading-snug mb-4 group-hover:text-mia-700 transition">
+            "Unique flavors you wouldn't find at your local grocery store."
+          </p>
+          <div class="flex items-center gap-2 text-sm text-mia-600 font-medium">
+            Read article <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </div>
+        </a>
+
+        <a href="https://www.almanacnews.com/mountain-view/2026/03/03/mias-paleteria-y-neveria-mountain-view/" target="_blank" rel="noopener" class="group bg-white rounded-2xl p-6 border border-grape-100 hover:border-grape-400 hover:shadow-lg transition" data-aos="fade-up">
+          <div class="text-xs font-bold uppercase tracking-widest text-grape-600 mb-3">The Almanac</div>
+          <p class="font-display font-semibold text-lg text-plum-900 leading-snug mb-4 group-hover:text-grape-700 transition">
+            "Customers can watch Pérez prepare homemade products in the back kitchen."
+          </p>
+          <div class="flex items-center gap-2 text-sm text-grape-600 font-medium">
+            Read article <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </div>
+        </a>
+
+        <a href="https://www.rwcpulse.com/mountain-view/2026/03/03/mias-paleteria-y-neveria-mountain-view/" target="_blank" rel="noopener" class="group bg-white rounded-2xl p-6 border border-mia-100 hover:border-mia-400 hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="100">
+          <div class="text-xs font-bold uppercase tracking-widest text-mia-600 mb-3">Redwood City Pulse</div>
+          <p class="font-display font-semibold text-lg text-plum-900 leading-snug mb-4 group-hover:text-mia-700 transition">
+            "Quietly turned a corner of Rengstorff into a little pocket of Mexico."
+          </p>
+          <div class="flex items-center gap-2 text-sm text-mia-600 font-medium">
+            Read article <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </div>
+        </a>
+
+        <div class="bg-plum-900 rounded-2xl p-6 text-cream-50 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="200">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-widest text-mia-300 mb-3">Yelp review</div>
+            <p class="font-display text-lg leading-snug mb-4">
+              "IT STILL SMACKS! Their fruit is ALWAYS fresh, crisp &amp; crunchy."
+            </p>
+          </div>
+          <div class="text-sm text-cream-200">— A returning customer, Yelp</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- VISIT — hours, map, location                   -->
+  <!-- ============================================= -->
+  <section id="visit" class="bg-cream-50 py-20 md:py-28">
+    <div class="max-w-6xl mx-auto px-4 md:px-8">
+      <div class="text-center mb-14">
+        <div class="text-xs font-bold uppercase tracking-[0.25em] text-grape-600 mb-4">Ven a visitarnos</div>
+        <h2 class="font-display font-bold text-4xl md:text-5xl lg:text-6xl text-plum-900 leading-tight mb-4">
+          Pull up on Rengstorff.
+        </h2>
+        <p class="text-plum-800 text-lg">The pink-and-purple storefront next to La Plaza Market.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-[1fr,1.2fr] gap-6">
+        <!-- Info card -->
+        <div class="bg-gradient-to-br from-mia-600 to-grape-700 rounded-[28px] p-8 md:p-10 text-cream-50 shadow-lg">
+          <h3 class="font-display font-bold text-2xl mb-6">Hours &amp; contact</h3>
+          <div class="space-y-2 mb-8">
+            <div class="flex justify-between items-baseline border-b border-cream-50/25 pb-2">
+              <span class="font-semibold">Monday – Sunday</span>
+              <span class="font-mono">11 AM – 9 PM</span>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <a href="tel:+16503865121" class="flex items-center gap-3 group">
+              <div class="w-10 h-10 rounded-full bg-cream-50/20 group-hover:bg-cream-50/30 transition flex items-center justify-center">
+                <i data-lucide="phone" class="w-4 h-4"></i>
+              </div>
+              <span class="font-semibold">(650) 386-5121</span>
+            </a>
+            <a href="https://maps.google.com/?q=120+N+Rengstorff+Ave+Ste+A+Mountain+View+CA+94043" target="_blank" rel="noopener" class="flex items-center gap-3 group">
+              <div class="w-10 h-10 rounded-full bg-cream-50/20 group-hover:bg-cream-50/30 transition flex items-center justify-center">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+              </div>
+              <span class="font-semibold">120 N Rengstorff Ave, Ste A</span>
+            </a>
+            <a href="https://miaspaleteriayneveria.toast.site/" target="_blank" rel="noopener" class="flex items-center gap-3 group">
+              <div class="w-10 h-10 rounded-full bg-cream-50/20 group-hover:bg-cream-50/30 transition flex items-center justify-center">
+                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+              </div>
+              <span class="font-semibold">Order online on Toast</span>
+            </a>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-cream-50/20 flex items-center justify-center">
+                <i data-lucide="eye" class="w-4 h-4"></i>
+              </div>
+              <span class="text-cream-100">Kitchen visible from the counter</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Map -->
+        <div class="rounded-[28px] overflow-hidden shadow-lg border-2 border-mia-100 min-h-[400px]">
+          <iframe
+            title="Mia's Paleteria location"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3174.9!2d-122.1004!3d37.4050!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTIwIE4gUmVuZ3N0b3JmZiBBdmUgU3RlIEEsIE1vdW50YWluIFZpZXcsIENBIDk0MDQz!5e0!3m2!1sen!2sus!4v1713566400000"
+            width="100%" height="100%" style="border:0; min-height: 400px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- CONTACT — simple form                          -->
+  <!-- ============================================= -->
+  <section class="bg-gradient-to-br from-cream-100 via-mia-50 to-grape-50 py-20 md:py-28">
+    <div class="max-w-2xl mx-auto px-4 md:px-8">
+      <div class="text-center mb-10">
+        <div class="text-xs font-bold uppercase tracking-[0.25em] text-mia-600 mb-4">Catering · eventos · dudas</div>
+        <h2 class="font-display font-bold text-4xl md:text-5xl text-plum-900 leading-tight mb-4">
+          Come say hi.
+        </h2>
+        <p class="text-plum-800">Birthday parties, school events, a question about a flavor — send a note.</p>
+      </div>
+      <form action="https://formsubmit.co/mias.paleteria.mv@gmail.com" method="POST" class="bg-white rounded-[28px] p-6 md:p-10 shadow-lg border border-mia-100 space-y-4">
+        <input type="hidden" name="_subject" value="Message from miaspaleteria.com" />
+        <input type="hidden" name="_captcha" value="true" />
+        <input type="hidden" name="_template" value="box" />
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="name" class="block text-xs font-bold uppercase tracking-widest text-plum-700 mb-2">Name</label>
+            <input type="text" id="name" name="name" required class="w-full bg-cream-50 border-2 border-mia-100 rounded-xl px-4 py-3 focus:outline-none focus:border-mia-500 transition" />
+          </div>
+          <div>
+            <label for="phone" class="block text-xs font-bold uppercase tracking-widest text-plum-700 mb-2">Phone</label>
+            <input type="tel" id="phone" name="phone" class="w-full bg-cream-50 border-2 border-mia-100 rounded-xl px-4 py-3 focus:outline-none focus:border-mia-500 transition" />
+          </div>
+        </div>
+        <div>
+          <label for="email" class="block text-xs font-bold uppercase tracking-widest text-plum-700 mb-2">Email</label>
+          <input type="email" id="email" name="email" required class="w-full bg-cream-50 border-2 border-mia-100 rounded-xl px-4 py-3 focus:outline-none focus:border-mia-500 transition" />
+        </div>
+        <div>
+          <label for="message" class="block text-xs font-bold uppercase tracking-widest text-plum-700 mb-2">Your note</label>
+          <textarea id="message" name="message" rows="4" required class="w-full bg-cream-50 border-2 border-mia-100 rounded-xl px-4 py-3 focus:outline-none focus:border-mia-500 transition resize-none"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-gradient-to-r from-mia-600 to-grape-600 hover:from-mia-700 hover:to-grape-700 text-cream-50 font-bold py-4 rounded-xl transition shadow-md inline-flex items-center justify-center gap-2">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          Send the note
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- FOOTER                                         -->
+  <!-- ============================================= -->
+  <footer class="bg-plum-950 text-cream-200 py-14">
+    <div class="max-w-6xl mx-auto px-4 md:px-8">
+      <div class="grid md:grid-cols-[2fr,1fr,1fr] gap-10 mb-10">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-mia-600 flex items-center justify-center rotate-3">
+              <svg viewBox="0 0 24 24" class="w-5 h-8">
+                <rect x="6" y="3" width="12" height="14" rx="6" fill="#fff4e3"/>
+                <rect x="10" y="17" width="4" height="5" rx="1" fill="#8b5a3c"/>
+              </svg>
+            </div>
+            <div class="font-display text-2xl font-bold text-cream-50">Mia's Paletería y Nevería</div>
+          </div>
+          <p class="text-sm text-cream-300 leading-relaxed max-w-md">
+            Mexican ice cream, paletas, and mangonadas on Rengstorff. Named for Anselmo's daughter, Mia. Open every day 11 AM to 9 PM.
+          </p>
+        </div>
+        <div>
+          <div class="text-xs font-bold uppercase tracking-widest text-mia-300 mb-3">Menu</div>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#flavors" class="hover:text-cream-50 transition">Flavors</a></li>
+            <li><a href="#menu" class="hover:text-cream-50 transition">Full menu</a></li>
+            <li><a href="https://miaspaleteriayneveria.toast.site/" target="_blank" rel="noopener" class="hover:text-cream-50 transition">Order online</a></li>
+            <li><a href="#press" class="hover:text-cream-50 transition">Press</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-xs font-bold uppercase tracking-widest text-mia-300 mb-3">Visit</div>
+          <ul class="space-y-2 text-sm">
+            <li><a href="tel:+16503865121" class="hover:text-cream-50 transition">(650) 386-5121</a></li>
+            <li><a href="https://maps.google.com/?q=120+N+Rengstorff+Ave+Ste+A+Mountain+View+CA+94043" target="_blank" rel="noopener" class="hover:text-cream-50 transition">120 N Rengstorff Ave, Ste A</a></li>
+            <li>Mountain View, CA 94043</li>
+            <li>Daily 11 AM – 9 PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 border-t border-plum-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream-300">
+        <div>© 2026 Mia's Paletería y Nevería. Hecho con amor en Mountain View.</div>
+        <div class="font-mono">For Mia, our favorite customer.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile sticky CTA -->
+  <div class="md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-sm">
+    <div class="bg-gradient-to-r from-mia-600 to-grape-600 text-cream-50 rounded-full shadow-xl px-4 py-3 flex items-center justify-between">
+      <a href="tel:+16503865121" class="flex items-center gap-2 font-semibold text-sm">
+        <i data-lucide="phone" class="w-4 h-4"></i>
+        Call
+      </a>
+      <span class="text-cream-200">·</span>
+      <a href="https://miaspaleteriayneveria.toast.site/" target="_blank" rel="noopener" class="flex items-center gap-2 font-semibold text-sm">
+        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+        Order online
+      </a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
